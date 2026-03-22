@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Michael Simpson — Senior Learning Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Fraunces:ital,wght@0,100;0,300;0,700;0,900;1,300;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --surface: #161616;
+    --accent: #E8FF47;
+    --accent2: #FF5C3A;
+    --text: #F0EDE6;
+    --muted: #6b6b6b;
+    --border: rgba(240,237,230,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+
+
+  /* Noise */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--accent); z-index: 200;
+    transition: width 0.1s; box-shadow: 0 0 12px var(--accent);
+    width: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 48px 6vw;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -0.1em; left: -0.02em;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(120px, 22vw, 280px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232,255,71,0.06);
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    justify-content: center; padding-top: 10vh;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(52px, 9vw, 130px);
+    font-weight: 900; line-height: 0.92;
+    letter-spacing: -0.03em; margin-bottom: 8px;
+  }
+  .hero-name em {
+    font-style: italic; font-weight: 300; color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 3vw, 42px);
+    font-weight: 300; font-style: italic;
+    color: var(--muted); margin-bottom: 56px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-contacts {
+    display: flex; flex-wrap: wrap;
+    gap: 24px; align-items: center;
+  }
+  .hero-contact-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-contact-item:hover { color: var(--accent); }
+  .hero-contact-item::before {
+    content: '◎'; font-size: 14px;
+  }
+
+  .hero-scroll {
+    display: flex; align-items: center; gap: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+    position: relative; z-index: 1; padding-bottom: 8px;
+  }
+  .hero-scroll-line {
+    width: 60px; height: 1px; background: var(--muted);
+    position: relative; overflow: hidden;
+  }
+  .hero-scroll-line::after {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0% { left: -100%; } 100% { left: 100%; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 6vw;
+    display: flex; align-items: center;
+    justify-content: space-between; height: 56px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 6vw;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 56px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .section-heading {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900; letter-spacing: -0.03em;
+    line-height: 0.95; margin-bottom: 80px;
+  }
+  .section-heading em {
+    font-style: italic; font-weight: 300; color: var(--accent);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; padding: 28px 0;
+    background: var(--accent); display: flex;
+  }
+  .marquee-track {
+    display: flex; gap: 48px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Fraunces', serif;
+    font-size: 17px; font-weight: 900;
+    font-style: italic; color: var(--bg);
+    letter-spacing: -0.01em; flex-shrink: 0;
+  }
+  .marquee-sep { color: rgba(10,10,10,0.3); font-style: normal; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; }
+
+  .exp-item {
+    border-top: 1px solid var(--border);
+    position: relative; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .exp-item::before {
+    content: ''; position: absolute;
+    left: -6vw; top: 0; bottom: 0;
+    width: 0; background: var(--surface);
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+    z-index: 0;
+  }
+  .exp-item:hover::before { width: calc(100% + 12vw); }
+
+  .exp-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 48px; padding: 48px 0;
+    position: relative; z-index: 1;
+  }
+
+  .exp-meta { padding-top: 4px; }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .exp-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--muted); letter-spacing: 0.08em;
+  }
+
+  .exp-title-row {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 24px;
+  }
+
+  .exp-org {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 2.8vw, 36px);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 4px; line-height: 1.1;
+  }
+  .exp-role {
+    font-family: 'Fraunces', serif;
+    font-style: italic; font-weight: 300;
+    font-size: clamp(16px, 1.8vw, 22px);
+    color: var(--muted); margin-bottom: 0;
+  }
+
+  .exp-toggle-btn {
+    flex-shrink: 0; margin-top: 6px;
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    background: none; color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 20px; line-height: 1;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center;
+    transition: border-color 0.3s, color 0.3s, transform 0.35s;
+  }
+  .exp-item.open .exp-toggle-btn {
+    border-color: var(--accent); color: var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .exp-body {
+    position: relative; z-index: 1;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .exp-item.open .exp-body { max-height: 1400px; }
+
+  .exp-desc {
+    padding: 0 0 48px;
+    padding-left: calc(25% + 48px);
+    font-size: 15px; line-height: 1.75;
+    color: rgba(240,237,230,0.7);
+    max-width: 840px;
+  }
+  .exp-desc p + p { margin-top: 12px; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    cursor: default; position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .skill-card:hover { background: #1d1d1d; }
+  .skill-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .skill-card:hover::after { width: 100%; }
+
+  .skill-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 20px; opacity: 0.6;
+  }
+  .skill-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .skill-detail {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; letter-spacing: 0.01em;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 40px; align-items: start;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    transition: opacity 0.3s;
+  }
+  .edu-item:last-child { border-bottom: 1px solid var(--border); }
+  .edu-list:hover .edu-item { opacity: 0.4; }
+  .edu-list:hover .edu-item:hover { opacity: 1; }
+
+  .edu-index {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 0.1em; padding-top: 6px; min-width: 24px;
+  }
+  .edu-institution {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .edu-qual {
+    font-size: 14px; color: rgba(240,237,230,0.6); line-height: 1.5;
+  }
+  .edu-grade {
+    display: inline-block; padding: 6px 14px;
+    border: 1px solid var(--accent); color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em;
+    white-space: nowrap; margin-top: 4px; align-self: start;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 64px 6vw;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 24px;
+  }
+  .footer-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 900; letter-spacing: -0.03em; line-height: 1;
+  }
+  .footer-name span { color: var(--accent); }
+  .footer-right { text-align: right; }
+  .footer-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .footer-email {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    text-decoration: none; letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px; transition: opacity 0.2s;
+  }
+  .footer-email:hover { opacity: 0.7; }
+
+  /* ── INTERESTS ── */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .interest-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    cursor: default; position: relative; overflow: hidden;
+    transition: background 0.3s;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .interest-card:hover { background: #1d1d1d; }
+  .interest-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent2);
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .interest-card:hover::after { width: 100%; }
+
+  .interest-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em;
+    color: var(--accent2); margin-bottom: 20px; opacity: 0.6;
+  }
+  .interest-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .interest-detail {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; letter-spacing: 0.01em;
+    flex: 1; margin-bottom: 20px;
+  }
+  .interest-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent2);
+    opacity: 0.7;
+    border-top: 1px solid rgba(255,92,58,0.15);
+    padding-top: 16px; margin-top: auto;
+  }
+
+  /* ── REVEAL ── */
+  .js-ready .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible, .js-ready .reveal.visible {
+    opacity: 1 !important; transform: translateY(0) !important;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 768px) {
+    .exp-header { grid-template-columns: 1fr; gap: 16px; }
+    .exp-desc { padding-left: 0; }
+    .edu-item { grid-template-columns: 1fr; gap: 12px; }
+    .edu-grade { align-self: auto; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-text">DESIGN</div>
+  <div class="hero-content">
+    <div class="hero-tag">CV — 2026 — Learning Design</div>
+    <h1 class="hero-name">Michael<br><em>Simpson</em></h1>
+    <p class="hero-title">Senior Learning Designer</p>
+    <div class="hero-contacts">
+      <a href="tel:+447889173261" class="hero-contact-item">+44 7889 173 261</a>
+      <a href="mailto:mjsimpson0@gmail.com" class="hero-contact-item">mjsimpson0@gmail.com</a>
+      <a href="https://linkedin.com/in/mjsimpson3" target="_blank" class="hero-contact-item">linkedin.com/in/mjsimpson3</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MJS</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#interests">Interests</a></li>
+  </ul>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Instructional Design <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">ADDIE Methodology <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Digital Authoring <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Figma &amp; Adobe Creative Suite <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Gamified Learning <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">AI-Supported Workflows <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Curriculum Mapping <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">LMS Deployment <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Scenario-Based Design <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">SCORM Standards <span class="marquee-sep">✦</span></span>
+    <!-- duplicate -->
+    <span class="marquee-item">Instructional Design <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">ADDIE Methodology <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Digital Authoring <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Figma &amp; Adobe Creative Suite <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Gamified Learning <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">AI-Supported Workflows <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Curriculum Mapping <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">LMS Deployment <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Scenario-Based Design <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">SCORM Standards <span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">01 — Experience</div>
+  <h2 class="section-heading reveal">Building<br><em>journeys</em><br>that stick.</h2>
+
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-period">2025 — Present</div>
+          <div class="exp-location">United Kingdom</div>
+        </div>
+        <div>
+          <div class="exp-title-row">
+            <div>
+              <div class="exp-org">Me Learning Ltd</div>
+              <div class="exp-role">Senior Learning Designer</div>
+            </div>
+            <button class="exp-toggle-btn" aria-label="Expand">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-desc">
+          <p>Owning and leading SkillStream, the company's core digital learning product, used at scale by thousands of learners — driving its direction, development and continuous improvement.</p>
+          <p>Turning complex ideas and documentation into clear, practical and engaging digital learning experiences. Exploring and applying AI tools to speed up production, improve quality and experiment with new ways of building learning products.</p>
+          <p>Supporting and mentoring a junior team member, helping them build confidence and develop their skills. Creating engaging learning through scenarios, interactive video, assessments, gamified experiences and personalised pathways. Working closely with stakeholders and cross-functional teams to shape solutions and make sure everything lands well with learners.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-period">2022 — 2025</div>
+          <div class="exp-location">United Kingdom</div>
+        </div>
+        <div>
+          <div class="exp-title-row">
+            <div>
+              <div class="exp-org">Me Learning Ltd</div>
+              <div class="exp-role">Learning Designer</div>
+            </div>
+            <button class="exp-toggle-btn" aria-label="Expand">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-desc">
+          <p>Designing end-to-end digital learning programmes, simplifying complex content for large and varied audiences. Partnering with subject matter experts to turn key insights into practical, engaging learning content — modules, videos, guides and more.</p>
+          <p>Creating scripts, supporting video production and developing visuals such as graphics and infographics. Building interactive learning in Rise, Adapt and Storyline. Managing and deploying content in LMS platforms using SCORM.</p>
+          <p>Improving content through feedback, learner data and QA processes. Collaborating with project managers and cross-functional teams to deliver effectively.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-period">2021 — 2022</div>
+          <div class="exp-location">United Kingdom</div>
+        </div>
+        <div>
+          <div class="exp-title-row">
+            <div>
+              <div class="exp-org">Supply Desk</div>
+              <div class="exp-role">Primary Teacher</div>
+            </div>
+            <button class="exp-toggle-btn" aria-label="Expand">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-desc">
+          <p>Designing tailored learning content aligned with the UK KS2 National Curriculum, with a strong focus on identifying learner needs and boosting autonomy and immersion. Crafting engaging, learner-centred experiences that drove participation, increased confidence, and improved attainment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-2">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-period">2019 — 2020</div>
+          <div class="exp-location">Hong Kong</div>
+        </div>
+        <div>
+          <div class="exp-title-row">
+            <div>
+              <div class="exp-org">British Council</div>
+              <div class="exp-role">English Instructor</div>
+            </div>
+            <button class="exp-toggle-btn" aria-label="Expand">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-desc">
+          <p>Delivering tailored English instruction to learners in professional and corporate contexts. Skilled in designing goal-oriented curricula that reflect real-world language use.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-3">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-period">2017 — 2019</div>
+          <div class="exp-location">South Korea</div>
+        </div>
+        <div>
+          <div class="exp-title-row">
+            <div>
+              <div class="exp-org">YBM PSA</div>
+              <div class="exp-role">English Teacher</div>
+            </div>
+            <button class="exp-toggle-btn" aria-label="Expand">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-desc">
+          <p>Teaching English to young learners with a focus on foundational language skills. Developing age-appropriate resources, content, and creative lessons that support early literacy and communication.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-heading reveal">The full<br><em>toolkit.</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-number">01</div>
+      <div class="skill-title">Instructional Design</div>
+      <div class="skill-detail">Adult learning theory and constructivist approaches, ADDIE, microlearning</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-number">02</div>
+      <div class="skill-title">Digital Authoring</div>
+      <div class="skill-detail">Adapt, Rise, Storyline, Captivate, SCORM</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-number">03</div>
+      <div class="skill-title">Production</div>
+      <div class="skill-detail">MS Office, Google Workspace, Figma, Notion, Adobe Creative Suite, AI-supported workflows</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-number">04</div>
+      <div class="skill-title">Curriculum Development</div>
+      <div class="skill-detail">Strategic outcomes, curriculum mapping, structured programme design</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-4">
+      <div class="skill-number">05</div>
+      <div class="skill-title">Collaboration &amp; Delivery</div>
+      <div class="skill-detail">SME partnership, project management, LMS deployment and administration</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">03 — Education</div>
+  <h2 class="section-heading reveal">The<br><em>foundations.</em></h2>
+
+  <div class="edu-list">
+    <div class="edu-item reveal">
+      <div class="edu-index">A</div>
+      <div class="edu-body">
+        <div class="edu-institution">University of Sussex</div>
+        <div class="edu-qual">Postgraduate Certificate in Education (with QTS)</div>
+      </div>
+      <div class="edu-grade">Distinction</div>
+    </div>
+    <div class="edu-item reveal reveal-delay-1">
+      <div class="edu-index">B</div>
+      <div class="edu-body">
+        <div class="edu-institution">University of Northampton</div>
+        <div class="edu-qual">BA (Hons) Advertising with Design</div>
+      </div>
+      <div class="edu-grade">2:1</div>
+    </div>
+    <div class="edu-item reveal reveal-delay-2">
+      <div class="edu-index">C</div>
+      <div class="edu-body">
+        <div class="edu-institution">Cambridge English</div>
+        <div class="edu-qual">CELTA</div>
+      </div>
+      <div class="edu-grade">Merit</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="section-label">04 — Interests</div>
+  <h2 class="section-heading reveal">Beyond<br><em>the brief.</em></h2>
+
+  <div class="interests-grid">
+
+    <div class="interest-card reveal">
+      <div class="interest-number">01</div>
+      <div class="interest-title">Travel</div>
+      <div class="interest-detail">Favourite destinations so far — Tokyo, Barcelona, Los Angeles. Always planning the next one.</div>
+      <div class="interest-tag">Tokyo &mdash; Barcelona &mdash; Los Angeles</div>
+    </div>
+
+    <div class="interest-card reveal reveal-delay-1">
+      <div class="interest-number">02</div>
+      <div class="interest-title">Illustration</div>
+      <div class="interest-detail">Self-teaching animation using Procreate. Finding the overlap between visual storytelling and learning design.</div>
+      <div class="interest-tag">Procreate &mdash; Animation</div>
+    </div>
+
+    <div class="interest-card reveal reveal-delay-2">
+      <div class="interest-number">03</div>
+      <div class="interest-title">Distance Running</div>
+      <div class="interest-detail">Ran over 1,000 miles last year. My favourite route is along the South Downs.</div>
+      <div class="interest-tag" style="color: var(--accent2); border-color: rgba(255,92,58,0.15);">Still slow</div>
+    </div>
+
+    <div class="interest-card reveal reveal-delay-3">
+      <div class="interest-number">04</div>
+      <div class="interest-title">Live Music</div>
+      <div class="interest-detail">Primavera Sound is the annual pilgrimage. The lineup rarely disappoints.</div>
+      <div class="interest-tag">Primavera Sound</div>
+    </div>
+
+    <div class="interest-card reveal reveal-delay-4">
+      <div class="interest-number">05</div>
+      <div class="interest-title">Gaming</div>
+      <div class="interest-detail">All-time favourite: Katamari Damacy. Proof that the most joyful ideas are the simplest ones.</div>
+      <div class="interest-tag">Katamari Damacy</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Michael<br><span>Simpson.</span></div>
+  <div class="footer-right">
+    <div class="footer-cta">Open to opportunities — 2026</div>
+    <a href="mailto:mjsimpson0@gmail.com" class="footer-email">mjsimpson0@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // Expand / collapse experience — attach to header only, stop button bubbling
+  document.querySelectorAll('.exp-item').forEach(item => {
+    const header = item.querySelector('.exp-header');
+    const btn = item.querySelector('.exp-toggle-btn');
+
+    header.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.exp-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+
+    // Prevent button from double-firing the event
+    if (btn) btn.addEventListener('click', e => e.stopPropagation());
+  });
+
+  // Reveal on scroll
+  document.body.classList.add('js-ready');
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => revealObserver.observe(r));
+  setTimeout(() => reveals.forEach(r => r.classList.add('visible')), 600);
+
+  // Hero entrance
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent) {
+    heroContent.style.opacity = '0';
+    heroContent.style.transform = 'translateY(24px)';
+    heroContent.style.transition = 'opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1)';
+    setTimeout(() => {
+      heroContent.style.opacity = '1';
+      heroContent.style.transform = 'translateY(0)';
+    }, 100);
+  }
+</script>
+</body>
+</html>
